@@ -1,6 +1,8 @@
 <!doctype html>
-<html lang="{{ with .Site.LanguageCode }}{{ . }}{{ else }}zh-CN{{end}}">
+<html lang="{{ with .Site.Language.Locale }}{{ . }}{{ else }}zh-CN{{end}}">
 {{ partial "head" . }}
+{{ partial "encrypt/assets/css" . }}
+{{ partial "encrypt/assets/js" . }}
 
 <body>
     {{ partial "header" . }}

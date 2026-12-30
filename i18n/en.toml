@@ -61,6 +61,16 @@
     other = "Keyword"
   [Search_results]
     other = "results"
+
+  [warning]
+    other = "Warning"
+  [note]
+    other = "Note"
+  [info]
+    other = "Info"
+  [tip]
+    other = "Tip"
+
 # END: Theme
 
 # BGN: Copyright
@@ -75,3 +85,15 @@
   [Copyright_license_note]
     other = "Kindly fulfill the requirements of the aforementioned License when adapting or creating a derivative of this work."
 # END: Copyright
+
+[decrypt]
+other = "Decrypt"
+
+[enter_password]
+other = "Please enter the password"
+
+[incorrect_password]
+other = "The password is incorrect."
+
+[protected_by_password]
+other = "The following content is protected."

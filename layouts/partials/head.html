@@ -22,10 +22,10 @@
     <title>{{ .Title }} | {{ .Site.Title }}</title>
     <meta property="og:title" content="{{ .Title }} - {{ .Site.Title }}">
     <meta property="og:type" content="article">
-        {{ with .Params.date }}
+        {{ with .Date }}
     <meta property="article:published_time" content='{{ .Format "2006-01-02T15:04:05+08:00" }}'>
         {{ end }}
-        {{ with .Params.lastmod }}
+        {{ with .Lastmod }}
     <meta property="article:modified_time" content='{{ .Format "2006-01-02T15:04:05+08:00" }}'>
         {{ end }}
     <meta name="Keywords" content="{{ if .Keywords }}{{ .Keywords }}{{ else }}{{ .Site.Params.keywords }}{{ end }}">
@@ -47,18 +47,19 @@
     {{ range .AlternativeOutputFormats -}}
         {{ printf `<link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
     {{ end -}}
-    <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
     {{ if .Site.Params.googleAd }}
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ .Site.Params.googleAd }}" crossorigin="anonymous"></script>
     {{ end }}
     
     {{if .Site.Params.fancybox }}
-        <link href="https://cdn.bootcdn.net/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css" rel="stylesheet">
     {{ end }}
     
     <!-- custom css -->
     {{ range .Site.Params.customCSS }}
         <link rel="stylesheet" href='{{ "/css/" | relURL }}{{ . }}'>
     {{ end }}
+
 </head>

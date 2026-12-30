@@ -1,0 +1,99 @@
+{{- if .HasShortcode "encrypt" }}
+<style>
+  .hugo-encrypt-content {
+    display: none;
+  }
+
+  .hugo-encrypt-info {
+    align-items: center;
+    display: flex;
+    margin: 0 0 0.75rem 0;
+    font-weight: 500;
+  }
+
+  .hugo-encrypt.decrypted .hugo-encrypt-content {
+    display: block;
+  }
+
+  .hugo-encrypt.decrypted .hugo-encrypt-info,
+  .hugo-encrypt.decrypted .hugo-decrypt-form {
+    display: none;
+  }
+
+  .hugo-encrypt-sha1-sum {
+    display: none;
+  }
+
+  .hugo-encrypt-icon {
+    margin-right: 0.25rem;
+  }
+
+  .hugo-encrypt {
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+    padding: 1.2rem;
+    margin: 1.5rem 0;
+    background-color: #fafafa;
+  }
+
+  .hugo-decrypt-form {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .hugo-decrypt-form input {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    flex: 1;
+    min-width: 180px;
+    height: 34px !important;
+    padding: 4px 10px !important;
+    border: 1px solid #ccc !important;
+    border-radius: 3px !important;
+    background-color: #fff !important;
+    color: #333 !important;
+    font-size: 14px !important;
+    box-sizing: border-box !important;
+  }
+
+  .hugo-decrypt-form input:focus {
+    border-color: #444;
+  }
+
+  .hugo-decrypt-button {
+    padding: 0.45rem 1rem;
+    background-color: #444;
+    color: #fff;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+
+  .hugo-decrypt-button:hover {
+    background-color: #222;
+  }
+
+  .snackbar {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: #fff;
+    padding: 0.6rem 1.25rem;
+    border-radius: 4px;
+    font-size: 14px;
+    z-index: 9999;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .hugo-encrypt.decrypted .hugo-encrypt-info,
+  .hugo-encrypt.decrypted .hugo-decrypt-form {
+    display: none !important;
+  }
+</style>
+{{- end }}

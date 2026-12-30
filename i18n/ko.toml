@@ -61,6 +61,16 @@
     other = "핵심어"
   [Search_results]
     other = "결과."
+
+  [warning]
+    other = "경고"
+  [note]
+    other = "노트"
+  [info]
+    other = "알림"
+  [tip]
+    other = "정보"
+
 # END: Theme
 
 # BGN: Copyright

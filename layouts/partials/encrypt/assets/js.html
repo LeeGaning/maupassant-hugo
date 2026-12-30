@@ -1,0 +1,124 @@
+{{- if .HasShortcode "encrypt" }}
+<script>
+(() => {
+  const STORAGE_MODE = '{{ default "local" site.Params.encrypt.storage }}';
+  const snackbar = {
+    add(msg) {
+      const el = document.createElement('div');
+      el.className = 'snackbar';
+      el.textContent = msg || '解密失败，请检查密码或浏览器控制台';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 4000);
+    }
+  };
+
+  class Decryptor {
+    str2buf(str) { return new TextEncoder().encode(str); }
+    buf2str(buffer) { return new TextDecoder('utf-8').decode(buffer); }
+    hex2buf(hexStr) { return new Uint8Array(hexStr.match(/.{2}/g).map((h) => parseInt(h, 16))); }
+
+    async deriveKey(passphrase, salt) {
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error('当前网址不支持加密接口，请使用 http://localhost:8081 访问');
+      }
+      salt = salt ?? crypto.getRandomValues(new Uint8Array(8));
+      const key = await crypto.subtle.importKey('raw', this.str2buf(passphrase), 'PBKDF2', false, ['deriveKey']);
+      const derived = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations: 1000, hash: 'SHA-256' },
+        key,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+      return [derived, salt];
+    }
+
+    decryptBlock(block, password = '') {
+      if (password === '') {
+        const passwordEl = block.querySelector('input');
+        password = passwordEl ? passwordEl.value : '';
+      }
+      if (password === '') {
+        snackbar.add('请先输入密码');
+        return;
+      }
+
+      const content = block.querySelector('.hugo-encrypt-content');
+      const cipherText = content ? content.textContent.trim() : '';
+      if (!cipherText.includes('-')) {
+        snackbar.add('内容尚未加密，请先运行 encrypt.exe');
+        return;
+      }
+
+      this.decrypt(password, cipherText)
+        .then((plaintext) => {
+          this.digestMessage(plaintext.replace(/\r?\n?[^\r\n]*$/, ''))
+            .then((sum) => {
+              if (plaintext.includes(sum)) {
+                content.innerHTML = plaintext;
+                block.classList.add('decrypted');
+                this.rememberPassword(block.getAttribute('data-id') ?? '', password);
+              } else {
+                snackbar.add('内容校验失败');
+              }
+            });
+        })
+        .catch((err) => {
+          const customMsg = block.getAttribute('data-error-msg');
+          snackbar.add(customMsg ? customMsg : `解密失败 (${err.message || '密码错误'})`);
+          this.clearPassword(block.getAttribute('data-id') ?? '');
+          console.error(err);
+        });
+    }
+
+    storage() { return STORAGE_MODE === 'session' ? sessionStorage : localStorage; }
+    cacheKey(id) { return `hugo-encrypt-password-${location.pathname}-${id}`; }
+    rememberPassword(id, password) { this.storage().setItem(this.cacheKey(id), password); }
+    clearPassword(id) { this.storage().removeItem(this.cacheKey(id)); }
+
+    recover(block) {
+      const id = block.getAttribute('data-id');
+      if (!id) return;
+      const pwd = this.storage().getItem(this.cacheKey(id));
+      if (pwd !== null) this.decryptBlock(block, pwd);
+    }
+
+    async decrypt(passphrase, saltIvCipherHex) {
+      const [salt, iv, data] = saltIvCipherHex.split('-').map((s) => this.hex2buf(s));
+      const [key] = await this.deriveKey(passphrase, salt);
+      const v = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, data);
+      return this.buf2str(new Uint8Array(v));
+    }
+
+    async digestMessage(message) {
+      const msgUint8 = new TextEncoder().encode(message);
+      const hashBuffer = await crypto.subtle.digest('SHA-1', msgUint8);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const decryptor = new Decryptor();
+    document.querySelectorAll('.hugo-decrypt-button').forEach((btn) => {
+      const block = btn.closest('.hugo-encrypt');
+      if (!block) return;
+      decryptor.recover(block);
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        decryptor.decryptBlock(block);
+      });
+      const input = block.querySelector('input');
+      if (input) {
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            decryptor.decryptBlock(block);
+          }
+        });
+      }
+    });
+  });
+})();
+</script>
+{{- end }}

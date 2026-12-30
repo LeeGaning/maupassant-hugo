@@ -61,6 +61,17 @@
     other = "キーワード"
   [Search_results]
     other = "検索結果"
+
+  [warning]
+    other = "警告"
+  [note]
+    other = "ノート"
+  [info]
+    other = "情報"
+  [tip]
+    other = "ヒント"
+
+
 # END: Theme
 
 # BGN: Copyright

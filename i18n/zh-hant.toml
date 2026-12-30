@@ -61,6 +61,15 @@
     other = "哈哈"
   [Search_results]
     other = "的結果"
+
+  [warning]
+    other = "警告"
+  [note]
+    other = "註釋"
+  [info]
+    other = "信息"
+  [tip]
+    other = "提示"
 # END: Theme
 
 # BGN: Copyright
@@ -75,3 +84,15 @@
   [Copyright_license_note]
     other = "進行許可，非商業轉載請註明出處（作者，原文鏈接），商業轉載請聯繫作者獲得授權。"
 # END: Copyright
+
+[decrypt]
+other = "解密"
+
+[enter_password]
+other = "請輸入密碼"
+
+[incorrect_password]
+other = "密碼不正確。"
+
+[protected_by_password]
+other = "以下內容被密碼保護。"
